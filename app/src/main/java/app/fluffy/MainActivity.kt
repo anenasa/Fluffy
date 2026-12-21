@@ -1277,11 +1277,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun requestStoragePermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            requestManageStoragePermission()
-        } else {
-            requestRegularStoragePermissions()
-        }
+        requestRegularStoragePermissions()
     }
 
     private fun requestRegularStoragePermissions() {
