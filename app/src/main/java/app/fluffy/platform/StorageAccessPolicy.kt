@@ -14,11 +14,7 @@ class StorageAccessPolicy(
     private val context: Context,
 ) {
     fun hasFullFileSystemAccess(): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            Environment.isExternalStorageManager()
-        } else {
-            missingRegularPermissions().isEmpty()
-        }
+        return missingRegularPermissions().isEmpty()
     }
 
     fun createManageStorageIntent(): Intent {
